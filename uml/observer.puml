@@ -1,0 +1,47 @@
+@startuml
+title Observer Pattern in Ticket System
+
+class Ticket {
+    +ticket_id: int
+    +title: str
+    +description: str
+    +category: str
+    +owner: str
+    +priority: str
+    +assignee: str
+    +status: str
+    +get_info(): str
+}
+
+interface Observer {
+    +update(ticket: Ticket, message: str): None
+}
+
+class EmailObserver {
+    +update(ticket: Ticket, message: str): None
+}
+
+class ManagerObserver {
+    +update(ticket: Ticket, message: str): None
+}
+
+class TicketNotifier {
+    -observers: list
+    +attach(observer: Observer): None
+    +detach(observer: Observer): None
+    +notify(ticket: Ticket, message: str): None
+}
+
+Observer <|.. EmailObserver
+Observer <|.. ManagerObserver
+
+TicketNotifier o--> Observer
+TicketNotifier --> Ticket
+
+note right of TicketNotifier
+Observer notifies all subscribed
+objects when ticket status or
+assignment changes.
+end note
+
+@enduml

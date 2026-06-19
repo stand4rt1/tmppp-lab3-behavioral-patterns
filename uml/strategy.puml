@@ -1,0 +1,56 @@
+@startuml
+title Strategy Pattern in Ticket System
+
+class Ticket {
+    +ticket_id: int
+    +title: str
+    +description: str
+    +category: str
+    +owner: str
+    +priority: str
+    +assignee: str
+    +status: str
+    +get_info(): str
+}
+
+interface PriorityStrategy {
+    +calculate_priority(ticket: Ticket): str
+}
+
+class CategoryPriorityStrategy {
+    +calculate_priority(ticket: Ticket): str
+}
+
+class KeywordPriorityStrategy {
+    +calculate_priority(ticket: Ticket): str
+}
+
+class PriorityContext {
+    -strategy: PriorityStrategy
+    +set_strategy(strategy: PriorityStrategy): None
+    +apply_priority(ticket: Ticket): None
+}
+
+PriorityStrategy <|.. CategoryPriorityStrategy
+PriorityStrategy <|.. KeywordPriorityStrategy
+
+PriorityContext --> PriorityStrategy
+PriorityContext --> Ticket
+
+note right of PriorityContext
+Strategy allows changing the
+priority calculation algorithm
+without changing ticket processing logic.
+end note
+
+note bottom of CategoryPriorityStrategy
+Calculates priority
+using ticket category.
+end note
+
+note bottom of KeywordPriorityStrategy
+Calculates priority
+using title and description keywords.
+end note
+
+@enduml

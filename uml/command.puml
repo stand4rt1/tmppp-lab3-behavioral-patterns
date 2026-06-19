@@ -1,0 +1,60 @@
+@startuml
+title Command Pattern in Ticket System
+
+class Ticket {
+    +ticket_id: int
+    +title: str
+    +description: str
+    +category: str
+    +owner: str
+    +priority: str
+    +assignee: str
+    +status: str
+    +get_info(): str
+}
+
+interface Command {
+    +execute(): None
+}
+
+class AssignTicketCommand {
+    -ticket: Ticket
+    -assignee: str
+    -notifier: TicketNotifier
+    +execute(): None
+}
+
+class CloseTicketCommand {
+    -ticket: Ticket
+    -notifier: TicketNotifier
+    +execute(): None
+}
+
+class CommandInvoker {
+    -history: list
+    +execute_command(command: Command): None
+}
+
+class TicketNotifier {
+    +notify(ticket: Ticket, message: str): None
+}
+
+Command <|.. AssignTicketCommand
+Command <|.. CloseTicketCommand
+
+CommandInvoker o--> Command
+
+AssignTicketCommand --> Ticket
+AssignTicketCommand --> TicketNotifier
+
+CloseTicketCommand --> Ticket
+CloseTicketCommand --> TicketNotifier
+
+note right of CommandInvoker
+Command turns ticket actions
+into separate command objects.
+It also stores executed commands
+in history.
+end note
+
+@enduml

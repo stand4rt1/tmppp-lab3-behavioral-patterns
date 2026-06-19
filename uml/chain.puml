@@ -1,0 +1,60 @@
+@startuml
+title Chain of Responsibility Pattern in Ticket System
+
+class Ticket {
+    +ticket_id: int
+    +title: str
+    +description: str
+    +category: str
+    +owner: str
+    +priority: str
+    +assignee: str
+    +status: str
+    +get_info(): str
+}
+
+abstract class TicketHandler {
+    -next_handler: TicketHandler
+    +set_next(handler: TicketHandler): TicketHandler
+    +handle(ticket: Ticket): None
+}
+
+class CategoryValidationHandler {
+    +handle(ticket: Ticket): None
+}
+
+class PriorityValidationHandler {
+    +handle(ticket: Ticket): None
+}
+
+class AssignmentHandler {
+    +handle(ticket: Ticket): None
+}
+
+class FinalProcessingHandler {
+    +handle(ticket: Ticket): None
+}
+
+TicketHandler <|-- CategoryValidationHandler
+TicketHandler <|-- PriorityValidationHandler
+TicketHandler <|-- AssignmentHandler
+TicketHandler <|-- FinalProcessingHandler
+
+TicketHandler --> TicketHandler : next
+TicketHandler --> Ticket
+
+note right of TicketHandler
+Each handler performs one step
+and passes the ticket to the next
+handler in the chain.
+end note
+
+note bottom
+Processing order:
+Category validation ->
+Priority validation ->
+Assignment ->
+Final processing
+end note
+
+@enduml
